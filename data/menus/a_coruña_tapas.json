@@ -1,0 +1,40 @@
+{
+  "restaurantId": "a_coruña_tapas",
+  "name": "A Coruña Tapas",
+  "locales": ["es", "gl", "en"],
+  "currency": "EUR",
+  "sections": [
+    {
+      "id": "starters",
+      "title": { "es": "Entrantes", "gl": "Entrantes", "en": "Starters" },
+      "items": [
+        {
+          "id": "patatas_bravas",
+          "name": { "es": "Patatas bravas", "gl": "Patacas bravas", "en": "Spicy potatoes" },
+          "desc": { "es": "Patatas fritas con salsa brava suave", "gl": "Patacas fritas con salsa brava suave", "en": "Fried potatoes with mild brava sauce" },
+          "price": 6.5,
+          "modifiers": [
+            { "id": "extra_salsa", "label": { "es": "Extra salsa", "gl": "Extra salsa", "en": "Extra sauce" }, "price": 1 }
+          ],
+          "diet": { "vegan": false, "vegetarian": true, "glutenFree": false },
+          "allergens": ["gluten"],
+          "tags": ["para_compartir", "picante_suave"],
+          "availability": { "days": ["mon", "tue", "wed", "thu", "fri", "sat"], "hours": ["13:00-16:00", "20:00-23:00"] },
+          "stock": { "status": "in_stock" }
+        }
+      ]
+    }
+  ],
+  "service": { "orderModes": ["in_place", "takeaway"], "tipPolicy": { "enabled": true, "suggestions": [0, 5, 10] }, "taxIncluded": true, "fees": [] },
+  "notes": { "es": "Sugerencias del chef: preguntar por la empanada del día.", "gl": "Suxestións do cociñeiro...", "en": "Chef suggestions..." },
+  "specials": [
+    {
+      "id": "menu_diario",
+      "title": { "es": "Menú del día", "gl": "Menú do día", "en": "Daily menu" },
+      "items": ["patatas_bravas"],
+      "price": 12.9,
+      "days": ["mon", "tue", "wed", "thu", "fri"]
+    }
+  ]
+}
+

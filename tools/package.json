@@ -1,0 +1,9 @@
+{
+  "name": "restaurantbot-tools",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "ajv": "^8.17.1"
+  }
+}
+

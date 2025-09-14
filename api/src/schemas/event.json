@@ -1,0 +1,14 @@
+{
+  "type": "object",
+  "properties": {
+    "eventId": { "type": "string" },
+    "ts": { "type": "string", "format": "date-time" },
+    "restaurantId": { "type": "string" },
+    "sessionId": { "type": "string" },
+    "type": { "type": "string" },
+    "payload": { "type": "object" },
+    "consent": { "type": "object", "properties": { "analytics": { "type": "boolean" } } }
+  },
+  "required": ["eventId", "ts", "restaurantId", "type"]
+}
+

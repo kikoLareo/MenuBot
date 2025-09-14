@@ -1,0 +1,26 @@
+[
+  {
+    "restaurantId": "a_coruña_tapas",
+    "allowedOrigins": ["http://localhost:5173", "http://localhost:3000"],
+    "invalidateKey": "dev-invalidate-key-change-me",
+    "rateLimit": { "max": 120, "window": 60000 },
+    "localeDefault": "es",
+    "features": { "gateway": true, "rag": false }
+  },
+  {
+    "restaurantId": "pizzeria_mare",
+    "allowedOrigins": ["http://localhost:5173", "http://localhost:3000"],
+    "invalidateKey": "dev-invalidate-key-pizzeria",
+    "rateLimit": { "max": 120, "window": 60000 },
+    "localeDefault": "es",
+    "features": { "gateway": true, "rag": true }
+  },
+  {
+    "restaurantId": "bar_sanse_tapas",
+    "allowedOrigins": ["http://localhost:5173", "http://localhost:3000"],
+    "invalidateKey": "dev-invalidate-key-sanse",
+    "rateLimit": { "max": 120, "window": 60000 },
+    "localeDefault": "es",
+    "features": { "gateway": true, "rag": false }
+  }
+]

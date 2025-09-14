@@ -1,0 +1,10 @@
+{
+  "type": "object",
+  "properties": {
+    "restaurantId": { "type": "string" },
+    "at": { "type": "string", "format": "date-time" },
+    "locale": { "type": "string", "enum": ["es", "gl", "en"] }
+  },
+  "required": ["restaurantId"]
+}
+

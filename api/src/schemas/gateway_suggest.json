@@ -1,0 +1,19 @@
+{
+  "type": "object",
+  "properties": {
+    "restaurantId": { "type": "string" },
+    "query": { "type": "string" },
+    "partySize": { "type": "integer", "minimum": 1 },
+    "shareStyle": { "type": "string", "enum": ["to_share", "individual"] },
+    "budgetPerPerson": { "type": "number", "minimum": 0 },
+    "profile": {
+      "type": "object",
+      "properties": {
+        "diet": { "type": "array", "items": { "type": "string" } },
+        "allergensToAvoid": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  },
+  "required": ["restaurantId"]
+}
+

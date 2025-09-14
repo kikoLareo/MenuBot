@@ -1,0 +1,22 @@
+{
+  "type": "object",
+  "properties": {
+    "restaurantId": { "type": "string" },
+    "query": { "type": "string" },
+    "partySize": { "type": "integer", "minimum": 1 },
+    "filters": {
+      "type": "object",
+      "properties": {
+        "diet": { "type": "array", "items": { "enum": ["vegan", "vegetarian", "glutenFree", "halal", "kosher"] } },
+        "allergensToAvoid": { "type": "array", "items": { "type": "string" } },
+        "budgetPerPerson": { "type": "number", "minimum": 0 },
+        "shareStyle": { "enum": ["to_share", "individual"] },
+        "spiciness": { "enum": ["none", "mild", "medium", "hot"] },
+        "course": { "enum": ["starter", "main", "dessert", "drink"] },
+        "availabilityAt": { "type": "string", "format": "time" }
+      }
+    }
+  },
+  "required": ["restaurantId", "partySize"]
+}
+

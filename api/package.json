@@ -1,0 +1,19 @@
+{
+  "name": "restaurantbot-api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "index:menu": "node scripts/index-menu.js",
+    "telemetry:gc": "node scripts/telemetry-gc.js",
+    "seed:tenants": "node scripts/seed-tenants.js"
+  },
+  "dependencies": {
+    "fastify": "^4.28.1",
+    "ioredis": "^5.4.1",
+    "dotenv": "^16.4.5",
+    "@qdrant/js-client-rest": "^1.9.0"
+  }
+}

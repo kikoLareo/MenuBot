@@ -1,0 +1,16 @@
+{
+  "type": "object",
+  "properties": {
+    "restaurantId": { "type": "string" },
+    "profile": {
+      "type": "object",
+      "properties": {
+        "diet": { "type": "array", "items": { "type": "string" } },
+        "allergensToAvoid": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "items": { "type": "array", "items": { "type": "string" } }
+  },
+  "required": ["restaurantId", "profile", "items"]
+}
+

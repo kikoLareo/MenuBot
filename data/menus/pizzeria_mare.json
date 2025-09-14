@@ -1,0 +1,65 @@
+{
+  "restaurantId": "pizzeria_mare",
+  "name": "Pizzeria Mare",
+  "locales": ["es", "gl", "en"],
+  "currency": "EUR",
+  "sections": [
+    {
+      "id": "pizzas",
+      "title": { "es": "Pizzas", "gl": "Pizzas", "en": "Pizzas" },
+      "items": [
+        {
+          "id": "margherita",
+          "name": { "es": "Margherita", "gl": "Margherita", "en": "Margherita" },
+          "desc": { "es": "Tomate, mozzarella, albahaca", "gl": "Tomate, mozzarella, albácar", "en": "Tomato, mozzarella, basil" },
+          "price": 8.5,
+          "modifiers": [
+            { "id": "size_large", "label": { "es": "Grande 32cm", "gl": "Grande 32cm", "en": "Large 32cm" }, "price": 3 },
+            { "id": "extra_cheese", "label": { "es": "Extra queso", "gl": "Extra queixo", "en": "Extra cheese" }, "price": 1.5 }
+          ],
+          "diet": { "vegetarian": true, "vegan": false, "glutenFree": false },
+          "allergens": ["gluten", "lactose"],
+          "tags": ["individual"],
+          "availability": { "days": ["mon","tue","wed","thu","fri","sat","sun"], "hours": ["12:00-16:00","19:00-23:30"] },
+          "stock": { "status": "in_stock" }
+        },
+        {
+          "id": "diavola",
+          "name": { "es": "Diávola", "gl": "Diávola", "en": "Diavola" },
+          "desc": { "es": "Tomate, mozzarella, salami picante", "gl": "Tomate, mozzarella, salame picante", "en": "Tomato, mozzarella, spicy salami" },
+          "price": 10.0,
+          "modifiers": [
+            { "id": "extra_spicy", "label": { "es": "Extra picante", "gl": "Extra picante", "en": "Extra spicy" }, "price": 0.5 }
+          ],
+          "diet": { "vegetarian": false, "vegan": false, "glutenFree": false },
+          "allergens": ["gluten", "lactose"],
+          "tags": ["picante_medio"],
+          "availability": { "days": ["mon","tue","wed","thu","fri","sat"], "hours": ["12:00-16:00","19:00-23:30"] },
+          "stock": { "status": "in_stock" }
+        }
+      ]
+    },
+    {
+      "id": "drinks",
+      "title": { "es": "Bebidas", "gl": "Bebidas", "en": "Drinks" },
+      "items": [
+        {
+          "id": "cola",
+          "name": { "es": "Refresco cola", "gl": "Refresco cola", "en": "Cola" },
+          "desc": { "es": "Lata 33cl", "gl": "Lata 33cl", "en": "Can 33cl" },
+          "price": 2.0,
+          "diet": { "vegetarian": true, "vegan": true, "glutenFree": true },
+          "allergens": [],
+          "tags": ["drink"],
+          "stock": { "status": "in_stock" }
+        }
+      ]
+    }
+  ],
+  "service": { "orderModes": ["in_place", "takeaway"], "taxIncluded": true, "fees": [] },
+  "notes": { "es": "Masa fina con fermentación lenta.", "gl": "Masa fina...", "en": "Thin crust, slow fermentation." },
+  "specials": [
+    { "id": "lunch_menu", "title": { "es": "Menú mediodía", "gl": "Menú mediodía", "en": "Lunch menu" }, "items": ["margherita","cola"], "price": 9.9, "days": ["mon","tue","wed","thu","fri"] }
+  ]
+}
+

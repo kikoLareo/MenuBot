@@ -1,0 +1,159 @@
+openapi: 3.0.1
+info:
+  title: MenuBot API
+  version: "0.1.0"
+servers:
+  - url: http://localhost:3000
+paths:
+  /menus/{restaurantId}:
+    get:
+      parameters:
+        - in: path
+          name: restaurantId
+          required: true
+          schema: { type: string }
+        - in: header
+          name: If-None-Match
+          schema: { type: string }
+        - in: query
+          name: locale
+          schema: { type: string, enum: [es, gl, en] }
+      responses:
+        "200": { description: OK, headers: { ETag: { schema: { type: string } } } }
+        "304": { description: Not Modified }
+        "404": { description: Not Found }
+  /orders:
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BuildOrderInput'
+      responses:
+        "200": { description: Calculated }
+        "409": { description: Out of stock }
+  /events:
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Event'
+      responses:
+        "202": { description: Accepted }
+  /invalidate/{restaurantId}:
+    post:
+      parameters:
+        - in: path
+          name: restaurantId
+          required: true
+          schema: { type: string }
+      security:
+        - bearerAuth: []
+      responses:
+        "200": { description: Invalidated }
+  /tenants/{restaurantId}:
+    get:
+      parameters:
+        - in: path
+          name: restaurantId
+          required: true
+          schema: { type: string }
+      security:
+        - bearerAuth: []
+      responses:
+        "200": { description: Tenant config (safe) }
+  /tools/search_menu:
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SearchMenuInput'
+      responses:
+        "200": { description: Results }
+  /tools/check_diet:
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CheckDietInput'
+      responses:
+        "200": { description: Results }
+  /tools/get_specials:
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GetSpecialsInput'
+      responses:
+        "200": { description: Specials }
+  /gateway/suggest:
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                restaurantId: { type: string }
+                query: { type: string }
+                partySize: { type: integer }
+                shareStyle: { type: string, enum: [to_share, individual] }
+                budgetPerPerson: { type: number }
+                profile:
+                  type: object
+                  properties:
+                    diet: { type: array, items: { type: string } }
+                    allergensToAvoid: { type: array, items: { type: string } }
+              required: [restaurantId]
+      responses:
+        "200": { description: Suggestions }
+  /status/health:
+    get:
+      responses:
+        "200": { description: OK }
+  /status/ready:
+    get:
+      responses:
+        "200": { description: Ready }
+        "503": { description: Not Ready }
+  /rag/search:
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                restaurantId: { type: string }
+                query: { type: string }
+                topK: { type: integer }
+              required: [restaurantId, query]
+      responses:
+        "200": { description: Search results }
+components:
+  schemas:
+    BuildOrderInput:
+      $ref: './api/src/schemas/build_order.json'
+    Event:
+      $ref: './api/src/schemas/event.json'
+    SearchMenuInput:
+      $ref: './api/src/schemas/search_menu.json'
+    CheckDietInput:
+      $ref: './api/src/schemas/check_diet.json'
+    GetSpecialsInput:
+      $ref: './api/src/schemas/get_specials.json'
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer

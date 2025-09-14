@@ -1,0 +1,55 @@
+{
+  "restaurantId": "bar_sanse_tapas",
+  "name": "Bar SanSe Tapas",
+  "locales": ["es", "gl", "en"],
+  "currency": "EUR",
+  "sections": [
+    {
+      "id": "starters",
+      "title": { "es": "Entrantes", "gl": "Entrantes", "en": "Starters" },
+      "items": [
+        {
+          "id": "tortilla",
+          "name": { "es": "Tortilla de patata", "gl": "Tortilla", "en": "Spanish omelette" },
+          "desc": { "es": "Con cebolla", "gl": "Con cebola", "en": "With onion" },
+          "price": 4.0,
+          "diet": { "vegetarian": true, "glutenFree": true },
+          "allergens": ["egg"],
+          "tags": ["para_compartir"],
+          "availability": { "days": ["mon","tue","wed","thu","fri","sat"], "hours": ["12:00-16:00", "19:00-23:00"] },
+          "stock": { "status": "in_stock" }
+        },
+        {
+          "id": "croquetas_jamon",
+          "name": { "es": "Croquetas de jamón", "gl": "Croquetas de xamón", "en": "Ham croquettes" },
+          "desc": { "es": "6 unidades", "gl": "6 unidades", "en": "6 pieces" },
+          "price": 6.0,
+          "diet": { "vegetarian": false },
+          "allergens": ["gluten", "lactose"],
+          "tags": ["para_compartir"],
+          "stock": { "status": "out_of_stock" }
+        }
+      ]
+    },
+    {
+      "id": "drinks",
+      "title": { "es": "Bebidas", "gl": "Bebidas", "en": "Drinks" },
+      "items": [
+        {
+          "id": "cerveza",
+          "name": { "es": "Cerveza", "gl": "Cervexa", "en": "Beer" },
+          "desc": { "es": "20cl", "gl": "20cl", "en": "200ml" },
+          "price": 2.2,
+          "diet": { "vegetarian": true, "vegan": true, "glutenFree": false },
+          "allergens": ["gluten"],
+          "tags": ["drink"],
+          "stock": { "status": "in_stock" }
+        }
+      ]
+    }
+  ],
+  "service": { "orderModes": ["in_place", "takeaway"], "taxIncluded": true, "fees": [] },
+  "notes": { "es": "Pregunta por la ración del día.", "gl": "Pregunta pola ración do día.", "en": "Ask for the special of the day." },
+  "specials": []
+}
+

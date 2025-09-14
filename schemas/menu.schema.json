@@ -1,0 +1,138 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "RestaurantMenu",
+  "type": "object",
+  "required": ["restaurantId", "name", "locales", "currency", "sections", "service"],
+  "properties": {
+    "restaurantId": { "type": "string" },
+    "name": { "type": "string" },
+    "locales": { "type": "array", "items": { "enum": ["es", "gl", "en"] } },
+    "currency": { "type": "string", "enum": ["EUR"] },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "items"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": {
+            "type": "object",
+            "properties": {
+              "es": { "type": "string" },
+              "gl": { "type": "string" },
+              "en": { "type": "string" }
+            }
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "name", "price"],
+              "properties": {
+                "id": { "type": "string" },
+                "name": {
+                  "type": "object",
+                  "properties": {
+                    "es": { "type": "string" },
+                    "gl": { "type": "string" },
+                    "en": { "type": "string" }
+                  }
+                },
+                "desc": {
+                  "type": "object",
+                  "properties": {
+                    "es": { "type": "string" },
+                    "gl": { "type": "string" },
+                    "en": { "type": "string" }
+                  }
+                },
+                "price": { "type": "number", "minimum": 0 },
+                "modifiers": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["id", "label"],
+                    "properties": {
+                      "id": { "type": "string" },
+                      "label": {
+                        "type": "object",
+                        "properties": {
+                          "es": { "type": "string" },
+                          "gl": { "type": "string" },
+                          "en": { "type": "string" }
+                        }
+                      },
+                      "price": { "type": "number", "default": 0 }
+                    }
+                  }
+                },
+                "diet": {
+                  "type": "object",
+                  "properties": {
+                    "vegan": { "type": "boolean" },
+                    "vegetarian": { "type": "boolean" },
+                    "glutenFree": { "type": "boolean" }
+                  }
+                },
+                "allergens": { "type": "array", "items": { "type": "string" } },
+                "tags": { "type": "array", "items": { "type": "string" } },
+                "availability": {
+                  "type": "object",
+                  "properties": {
+                    "days": { "type": "array", "items": { "type": "string" } },
+                    "hours": { "type": "array", "items": { "type": "string", "pattern": "^\\d{2}:\\d{2}-\\d{2}:\\d{2}$" } }
+                  }
+                },
+                "stock": {
+                  "type": "object",
+                  "properties": { "status": { "enum": ["in_stock", "low", "out_of_stock"] } }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "service": {
+      "type": "object",
+      "properties": {
+        "orderModes": { "type": "array", "items": { "enum": ["in_place", "takeaway"] } },
+        "tipPolicy": {
+          "type": "object",
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "suggestions": { "type": "array", "items": { "type": "number" } }
+          }
+        },
+        "taxIncluded": { "type": "boolean" },
+        "fees": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "label": { "type": "string" },
+              "amount": { "type": "number" }
+            }
+          }
+        }
+      }
+    },
+    "notes": { "type": "object", "properties": { "es": { "type": "string" }, "gl": { "type": "string" }, "en": { "type": "string" } } },
+    "specials": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "items", "price"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "object", "properties": { "es": { "type": "string" }, "gl": { "type": "string" }, "en": { "type": "string" } } },
+          "items": { "type": "array", "items": { "type": "string" } },
+          "price": { "type": "number" },
+          "days": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}
+

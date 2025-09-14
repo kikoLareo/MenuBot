@@ -1,0 +1,32 @@
+{
+  "type": "object",
+  "properties": {
+    "restaurantId": { "type": "string" },
+    "partySize": { "type": "integer" },
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "itemId": { "type": "string" },
+          "quantity": { "type": "number", "minimum": 0.5 },
+          "modifiers": { "type": "array", "items": { "type": "string" } },
+          "notes": { "type": "string" }
+        },
+        "required": ["itemId", "quantity"]
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "properties": {
+        "maxBudgetTotal": { "type": "number" },
+        "diet": { "type": "array", "items": { "type": "string" } },
+        "allergensToAvoid": { "type": "array", "items": { "type": "string" } },
+        "orderMode": { "enum": ["in_place", "takeaway"] }
+      }
+    },
+    "locale": { "type": "string", "enum": ["es", "gl", "en"] }
+  },
+  "required": ["restaurantId", "partySize", "lines"]
+}
+
